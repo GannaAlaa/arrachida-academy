@@ -1,0 +1,361 @@
+(function(){
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const mobile = document.getElementById('mobilePanel');
+  window.closeMobile = function(){ if(mobile){ mobile.hidden = true; } }
+  if (menuBtn && mobile){
+    menuBtn.addEventListener('click', ()=>{ mobile.hidden = !mobile.hidden; });
+  }
+
+  // Simple client-side search highlight (demo only)
+  const search = document.getElementById('search');
+  const cards = Array.from(document.querySelectorAll('.card h3'));
+  if (search){
+    search.addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      cards.forEach(h3=>{
+        const card = h3.closest('.card');
+        if(!q){ card.style.outline = 'none'; return; }
+        const hit = h3.textContent.toLowerCase().includes(q);
+        card.style.outline = hit ? '2px solid var(--primary)' : 'none';
+      });
+    });
+  }
+
+  // i18n translations
+  const t = {
+    en: {
+      "meta.title": "Arrachida Academy — Learn Languages & Skills",
+      "meta.description": "Arrachida Academy — Languages (French, English, Spanish, German, Chinese, Italian), Cooking, Hair Styling. Online & offline courses.",
+      "bar.promo": "Back‑to‑School Offer: 20% off September cohorts • Ends Sept 5",
+      "nav.languages": "Languages",
+      "nav.cooking": "Cooking",
+      "nav.hair": "Hair Styling",
+      "nav.certs": "Certificates",
+      "nav.about": "About",
+      "nav.searchLabel": "Search",
+      "nav.searchPlaceholder": "Search courses, skills, or topics",
+      "nav.login": "Log in",
+      "nav.join": "Join for free",
+      "hero.title": "Learn languages & hands‑on skills with Arrachida",
+      "hero.subtitle": "Study French, English, Spanish, German, Chinese, Italian — plus Cooking and Hair Styling. Choose online or attend in person. Flexible schedules, small groups, practical outcomes.",
+      "hero.cta1": "Browse languages",
+      "hero.cta2": "See career skills",
+      "hero.trust1": "5,000+ learners",
+      "hero.trust2": "Online & offline cohorts",
+      "hero.trust3": "Certificates on completion",
+      "hero.placeholder": "No photos — add graphics later if desired",
+      "trust.label": "Trusted by:",
+      "langs.title": "Explore languages",
+      "langs.subtitle": "Structured pathways from absolute beginner to advanced conversation. Placement test available.",
+      "pills.french": "French",
+      "pills.english": "English",
+      "pills.spanish": "Spanish",
+      "pills.german": "German",
+      "pills.chinese": "Chinese",
+      "pills.italian": "Italian",
+      "badge.language": "Language",
+      "badge.examprep": "Exam Prep",
+      "badge.cooking": "Cooking",
+      "badge.hair": "Hair Styling",
+      "courses.lang1.title": "French A1 Fast‑Track",
+      "courses.lang1.desc": "Speak confidently at beginner level with survival phrases and pronunciation.",
+      "courses.lang1.meta": "Beginner • Online/Offline • 6 weeks",
+      "courses.lang2.title": "English Conversation Basics",
+      "courses.lang2.desc": "Master essential grammar and everyday conversation through role‑plays.",
+      "courses.lang2.meta": "Beginner • Hybrid • 4 weeks",
+      "courses.lang3.title": "IELTS/DELF/DELE Prep",
+      "courses.lang3.desc": "Targeted drills and mock tests for higher bands and faster progress.",
+      "courses.lang3.meta": "Intermediate • Online • 8 weeks",
+      "cook.title": "Cooking",
+      "cook.subtitle": "Hands‑on kitchen labs. Food safety, knife skills, and regional specialties.",
+      "cook.c1.title": "Essential Kitchen Skills",
+      "cook.c1.desc": "Knife skills, food hygiene, and classic dishes.",
+      "cook.c1.meta": "All levels • In‑person • 2 days",
+      "cook.c2.title": "Dessert Making — Flagship",
+      "cook.c2.desc": "Pâtisserie & modern desserts: syrups, creams, tempering, decoration.",
+      "cook.c2.meta": "All levels • In‑person • 3 days",
+      "hair.title": "Hair Styling",
+      "hair.subtitle": "Salon fundamentals, coloring basics, hygiene, and client care.",
+      "hair.c1.title": "Salon Fundamentals",
+      "hair.c1.desc": "Core techniques, tool handling, and safety.",
+      "hair.c1.meta": "All levels • In‑person • 1 week",
+      "certs.lang.badge": "Language Pathways",
+      "certs.lang.title": "Beginner → Advanced",
+      "certs.lang.b1": "A1 → A2 → B1 → B2 milestones",
+      "certs.lang.b2": "Conversation & culture modules",
+      "certs.lang.b3": "Assessment & certificate",
+      "certs.pro.badge": "Professional Skills",
+      "certs.pro.title": "Culinary & Hair Certificates",
+      "certs.pro.b1": "Food safety & hygiene basics",
+      "certs.pro.b2": "Salon ethics & client care",
+      "certs.pro.b3": "Industry‑ready projects",
+      "actions.details": "View details",
+      "actions.enroll": "Enroll",
+      "actions.start": "Start pathway",
+      "actions.syllabus": "Download syllabus",
+      "actions.tracks": "See tracks",
+      "actions.brochure": "Request brochure",
+      "cta.title": "Start learning with Arrachida today",
+      "cta.subtitle": "Pick your language or skill, learn your way, and earn a certificate.",
+      "cta.cta1": "Browse courses",
+      "cta.cta2": "Talk to an advisor",
+      "testi.t1": "“The English course boosted my confidence in job interviews.”",
+      "testi.w1": "— Nour, Hired in hospitality",
+      "testi.t2": "“French A1 to A2 in 10 weeks — now I can handle daily conversations.”",
+      "testi.w2": "— Sami, Exchange student",
+      "testi.t3": "“Loved the cooking workshop — practical and tasty!”",
+      "testi.w3": "— Amina, Home chef",
+      "footer.mission": "We help learners gain practical language skills and real‑world craft, with flexible study modes and friendly mentors.",
+      "footer.addressLabel": "Address:",
+      "footer.address": "Avenue Farhat Hached, 5070 Ksar Hellal, Monastir, Tunisia",
+      "footer.phoneLabel": "Phone:",
+      "footer.emailLabel": "Email:",
+      "footer.rights": "All rights reserved.",
+      "footer.links.langs": "Languages",
+      "footer.links.skills": "Skills",
+      "footer.links.company": "Company",
+      "footer.links.admissions": "Admissions",
+      "footer.links.pricing": "Pricing",
+      "footer.links.contact": "Contact",
+      "footer.terms": "Terms",
+      "footer.privacy": "Privacy",
+      "footer.help": "Help Center",
+      "langs.conversation": "Conversation Club"
+    },
+    fr: {
+      "meta.title": "Arrachida Academy — Langues & Compétences",
+      "meta.description": "Arrachida Academy — Langues (français, anglais, espagnol, allemand, chinois, italien), Cuisine, Coiffure. Cours en ligne et en présentiel.",
+      "bar.promo": "Rentrée: -20% sur les cohortes de septembre • Jusqu’au 5 sept.",
+      "nav.languages": "Langues",
+      "nav.cooking": "Cuisine",
+      "nav.hair": "Coiffure",
+      "nav.certs": "Certificats",
+      "nav.about": "À propos",
+      "nav.searchLabel": "Rechercher",
+      "nav.searchPlaceholder": "Rechercher des cours, compétences ou sujets",
+      "nav.login": "Se connecter",
+      "nav.join": "S’inscrire gratuitement",
+      "hero.title": "Apprenez les langues et des compétences pratiques avec Arrachida",
+      "hero.subtitle": "Étudiez le français, l’anglais, l’espagnol, l’allemand, le chinois, l’italien — ainsi que la cuisine et la coiffure. En ligne ou en présentiel. Horaires flexibles, petits groupes, résultats concrets.",
+      "hero.cta1": "Découvrir les langues",
+      "hero.cta2": "Voir les compétences",
+      "hero.trust1": "5 000+ apprenants",
+      "hero.trust2": "Cohortes en ligne & présentiel",
+      "hero.trust3": "Certificats à la fin",
+      "hero.placeholder": "Pas de photos — ajoutez des visuels plus tard si vous voulez",
+      "trust.label": "Ils nous font confiance :",
+      "langs.title": "Explorer les langues",
+      "langs.subtitle": "Parcours du grand débutant à la conversation avancée. Test de positionnement disponible.",
+      "pills.french": "Français",
+      "pills.english": "Anglais",
+      "pills.spanish": "Espagnol",
+      "pills.german": "Allemand",
+      "pills.chinese": "Chinois",
+      "pills.italian": "Italien",
+      "badge.language": "Langue",
+      "badge.examprep": "Prépa examens",
+      "badge.cooking": "Cuisine",
+      "badge.hair": "Coiffure",
+      "courses.lang1.title": "Français A1 Accéléré",
+      "courses.lang1.desc": "Parlez avec assurance au niveau débutant : phrases utiles et prononciation.",
+      "courses.lang1.meta": "Débutant • En ligne/Présentiel • 6 semaines",
+      "courses.lang2.title": "Anglais : Conversation de base",
+      "courses.lang2.desc": "Grammaire essentielle et dialogues du quotidien par jeux de rôle.",
+      "courses.lang2.meta": "Débutant • Hybride • 4 semaines",
+      "courses.lang3.title": "Préparation IELTS/DELF/DELE",
+      "courses.lang3.desc": "Entraînements ciblés et examens blancs pour progresser plus vite.",
+      "courses.lang3.meta": "Intermédiaire • En ligne • 8 semaines",
+      "cook.title": "Cuisine",
+      "cook.subtitle": "Ateliers pratiques : hygiène, couteaux et spécialités régionales.",
+      "cook.c1.title": "Compétences de base en cuisine",
+      "cook.c1.desc": "Couteaux, hygiène alimentaire et plats classiques.",
+      "cook.c1.meta": "Tous niveaux • Présentiel • 2 jours",
+      "cook.c2.title": "Pâtisserie & Desserts — Programme phare",
+      "cook.c2.desc": "Pâtisserie moderne : sirops, crèmes, tempérage, décoration.",
+      "cook.c2.meta": "Tous niveaux • Présentiel • 3 jours",
+      "hair.title": "Coiffure",
+      "hair.subtitle": "Fondamentaux de salon, bases de la coloration, hygiène et relation client.",
+      "hair.c1.title": "Fondamentaux du salon",
+      "hair.c1.desc": "Techniques de base, maniement des outils et sécurité.",
+      "hair.c1.meta": "Tous niveaux • Présentiel • 1 semaine",
+      "certs.lang.badge": "Parcours langues",
+      "certs.lang.title": "Débutant → Avancé",
+      "certs.lang.b1": "Étapes A1 → A2 → B1 → B2",
+      "certs.lang.b2": "Modules conversation & culture",
+      "certs.lang.b3": "Évaluation & certificat",
+      "certs.pro.badge": "Compétences pro",
+      "certs.pro.title": "Certificats Cuisine & Coiffure",
+      "certs.pro.b1": "Bases d’hygiène alimentaire",
+      "certs.pro.b2": "Éthique du salon & relation client",
+      "certs.pro.b3": "Projets professionnalisants",
+      "actions.details": "Voir les détails",
+      "actions.enroll": "S’inscrire",
+      "actions.start": "Commencer le parcours",
+      "actions.syllabus": "Télécharger le programme",
+      "actions.tracks": "Voir les parcours",
+      "actions.brochure": "Demander la brochure",
+      "cta.title": "Commencez à apprendre avec Arrachida dès aujourd’hui",
+      "cta.subtitle": "Choisissez votre langue ou compétence, progressez à votre rythme, obtenez un certificat.",
+      "cta.cta1": "Voir les cours",
+      "cta.cta2": "Parler à un conseiller",
+      "testi.t1": "« Le cours d’anglais a renforcé ma confiance pour les entretiens. »",
+      "testi.w1": "— Nour, Recrutée en hôtellerie",
+      "testi.t2": "« De A1 à A2 en 10 semaines — je gère les conversations du quotidien. »",
+      "testi.w2": "— Sami, Étudiant en échange",
+      "testi.t3": "« Atelier cuisine au top — pratique et délicieux ! »",
+      "testi.w3": "— Amina, Cheffe à domicile",
+      "footer.mission": "Nous aidons les apprenants à acquérir des langues pratiques et des savoir‑faire concrets, avec des formats flexibles et des mentors bienveillants.",
+      "footer.addressLabel": "Adresse :",
+      "footer.address": "Avenue Farhat Hached, 5070 Ksar Hellal, Monastir, Tunisie",
+      "footer.phoneLabel": "Téléphone :",
+      "footer.emailLabel": "E‑mail :",
+      "footer.rights": "Tous droits réservés.",
+      "footer.links.langs": "Langues",
+      "footer.links.skills": "Compétences",
+      "footer.links.company": "Entreprise",
+      "footer.links.admissions": "Admissions",
+      "footer.links.pricing": "Tarifs",
+      "footer.links.contact": "Contact",
+      "footer.terms": "Conditions",
+      "footer.privacy": "Confidentialité",
+      "footer.help": "Centre d’aide",
+      "langs.conversation": "Club de conversation"
+    },
+    ar: {
+      "meta.title": "أكاديمية الرشادة — لغات ومهارات عملية",
+      "meta.description": "أكاديمية الرشادة — لغات (الفرنسية، الإنجليزية، الإسبانية، الألمانية، الصينية، الإيطالية)، الطبخ وتصفيف الشعر. دورات حضورية وعن بُعد.",
+      "bar.promo": "عرض العودة للدراسة: خصم 20٪ على مجموعات سبتمبر • حتى 5 سبتمبر",
+      "nav.languages": "اللغات",
+      "nav.cooking": "الطبخ",
+      "nav.hair": "تصفيف الشعر",
+      "nav.certs": "الشهادات",
+      "nav.about": "من نحن",
+      "nav.searchLabel": "بحث",
+      "nav.searchPlaceholder": "ابحث عن الدورات أو المهارات أو المواضيع",
+      "nav.login": "تسجيل الدخول",
+      "nav.join": "سجّل مجانًا",
+      "hero.title": "تعلّم اللغات والمهارات العملية مع أكاديمية الرشادة",
+      "hero.subtitle": "ادرس الفرنسية والإنجليزية والإسبانية والألمانية والصينية والإيطالية — إضافة إلى الطبخ وتصفيف الشعر. عبر الإنترنت أو في المركز. جداول مرنة ومجموعات صغيرة ونتائج ملموسة.",
+      "hero.cta1": "استكشف اللغات",
+      "hero.cta2": "اطّلع على المهارات",
+      "hero.trust1": "أكثر من 5000 متعلّم",
+      "hero.trust2": "مجموعات حضورية وعن بُعد",
+      "hero.trust3": "شهادات عند الإنهاء",
+      "hero.placeholder": "بدون صور — يمكنك إضافة رسومات لاحقًا",
+      "trust.label": "موثوق بنا من قبل:",
+      "langs.title": "استكشف اللغات",
+      "langs.subtitle": "مسارات من المبتدئ تمامًا حتى المحادثة المتقدمة. يوجد اختبار تحديد مستوى.",
+      "pills.french": "الفرنسية",
+      "pills.english": "الإنجليزية",
+      "pills.spanish": "الإسبانية",
+      "pills.german": "الألمانية",
+      "pills.chinese": "الصينية",
+      "pills.italian": "الإيطالية",
+      "badge.language": "لغة",
+      "badge.examprep": "تحضير للامتحانات",
+      "badge.cooking": "طبخ",
+      "badge.hair": "تصفيف الشعر",
+      "courses.lang1.title": "الفرنسية A1 مسار سريع",
+      "courses.lang1.desc": "تحدث بثقة في المستوى المبتدئ مع عبارات أساسية ونطق صحيح.",
+      "courses.lang1.meta": "مبتدئ • حضوري/عن بُعد • 6 أسابيع",
+      "courses.lang2.title": "أساسيات المحادثة بالإنجليزية",
+      "courses.lang2.desc": "قواعد أساسية ومحادثات يومية عبر لعب الأدوار.",
+      "courses.lang2.meta": "مبتدئ • هجين • 4 أسابيع",
+      "courses.lang3.title": "تحضير IELTS/DELF/DELE",
+      "courses.lang3.desc": "تدريبات مركزة واختبارات تجريبية للتقدم السريع.",
+      "courses.lang3.meta": "متوسط • عن بُعد • 8 أسابيع",
+      "cook.title": "الطبخ",
+      "cook.subtitle": "مختبرات عملية: السلامة الغذائية، مهارات السكاكين، ووصفات محلية.",
+      "cook.c1.title": "مهارات المطبخ الأساسية",
+      "cook.c1.desc": "مهارات استخدام السكين، النظافة، وأطباق كلاسيكية.",
+      "cook.c1.meta": "كل المستويات • حضوري • يومان",
+      "cook.c2.title": "صناعة الحلويات — البرنامج الأبرز",
+      "cook.c2.desc": "حلويات عصرية: شرابات وكريمات وتذويب الشوكولاتة والتزيين.",
+      "cook.c2.meta": "كل المستويات • حضوري • 3 أيام",
+      "hair.title": "تصفيف الشعر",
+      "hair.subtitle": "أساسيات الصالون، مبادئ الصبغة، النظافة، والعناية بالزبائن.",
+      "hair.c1.title": "أساسيات الصالون",
+      "hair.c1.desc": "تقنيات أساسية، التعامل مع الأدوات، والسلامة.",
+      "hair.c1.meta": "كل المستويات • حضوري • أسبوع",
+      "certs.lang.badge": "مسارات اللغات",
+      "certs.lang.title": "مبتدئ → متقدم",
+      "certs.lang.b1": "مستويات A1 → A2 → B1 → B2",
+      "certs.lang.b2": "وحدات محادثة وثقافة",
+      "certs.lang.b3": "تقييم وشهادة",
+      "certs.pro.badge": "مهارات مهنية",
+      "certs.pro.title": "شهادات الطبخ وتصفيف الشعر",
+      "certs.pro.b1": "أساسيات السلامة الغذائية",
+      "certs.pro.b2": "أخلاقيات الصالون وخدمة العملاء",
+      "certs.pro.b3": "مشاريع جاهزة لسوق العمل",
+      "actions.details": "التفاصيل",
+      "actions.enroll": "سجّل",
+      "actions.start": "ابدأ المسار",
+      "actions.syllabus": "حمّل المنهج",
+      "actions.tracks": "اطّلع على المسارات",
+      "actions.brochure": "اطلب الكتيّب",
+      "cta.title": "ابدأ التعلّم مع الرشادة اليوم",
+      "cta.subtitle": "اختر لغتك أو مهارتك، تعلم بطريقتك، واحصل على شهادة.",
+      "cta.cta1": "استعرض الدورات",
+      "cta.cta2": "تحدث مع مستشار",
+      "testi.t1": "“دورة الإنجليزية رفعت ثقتي في مقابلات العمل.”",
+      "testi.w1": "— نور، توظفت في الضيافة",
+      "testi.t2": "“من A1 إلى A2 خلال 10 أسابيع — الآن أتعامل مع محادثات يومية.”",
+      "testi.w2": "— سامي، طالب تبادل",
+      "testi.t3": "“ورشة الطبخ كانت رائعة — عملية ولذيذة!”",
+      "testi.w3": "— أمينة، طباخة منزلية",
+      "footer.mission": "نُمكّن المتعلمين من اكتساب لغات عملية ومهارات حرفية حقيقية، مع صيغ دراسة مرنة ومدربين ودودين.",
+      "footer.addressLabel": "العنوان:",
+      "footer.address": "شارع فرحات حشاد، 5070 قصر هلال، المنستير، تونس",
+      "footer.phoneLabel": "الهاتف:",
+      "footer.emailLabel": "البريد الإلكتروني:",
+      "footer.rights": "جميع الحقوق محفوظة.",
+      "footer.links.langs": "اللغات",
+      "footer.links.skills": "المهارات",
+      "footer.links.company": "الشركة",
+      "footer.links.admissions": "التسجيلات",
+      "footer.links.pricing": "الأسعار",
+      "footer.links.contact": "اتصل بنا",
+      "footer.terms": "الشروط",
+      "footer.privacy": "الخصوصية",
+      "footer.help": "مركز المساعدة",
+      "langs.conversation": "نادي المحادثة"
+    }
+  };
+
+  function setLang(lang){
+    const dict = t[lang] || t.en;
+    // Text nodes
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    // Attribute translations
+    document.querySelectorAll('[data-i18n-attr]').forEach(el=>{
+      const parts = el.getAttribute('data-i18n-attr').split(':'); // e.g. "placeholder:nav.searchPlaceholder"
+      const attr = parts[0];
+      const key = parts[1];
+      if (dict[key]) el.setAttribute(attr, dict[key]);
+    });
+    // html lang + dir
+    document.documentElement.lang = lang;
+    const isRtl = (lang === 'ar');
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('data-dir', isRtl ? 'rtl' : 'ltr');
+  }
+
+  // Language switcher
+  document.querySelectorAll('.langswitch [data-lang]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const lang = btn.getAttribute('data-lang');
+      setLang(lang);
+      localStorage.setItem('aa_lang', lang);
+    });
+  });
+
+  // init
+  const saved = localStorage.getItem('aa_lang') || 'en';
+  setLang(saved);
+})();

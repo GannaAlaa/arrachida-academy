@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">Arrachida Academy — Learn Languages & Skills</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Arrachida Academy — Languages (French, English, Spanish, German, Chinese, Italian), Cooking, Hair Styling. Online & offline courses." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="bar" data-i18n="bar.promo">
+    Back‑to‑School Offer: 20% off September cohorts • Ends Sept 5
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <button class="nav__menu" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="nav__brand" href="#top" aria-label="Arrachida Academy home">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 2l9 5v4c0 5.5-3.8 10.5-9 11-5.2-.5-9-5.5-9-11V7l9-5zm0 3.1L6 8v3c0 4.1 2.8 8 6 8s6-3.9 6-8V8l-6-2.9z"/>
+        </svg>
+        <span>Arrachida Academy</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#languages" data-i18n="nav.languages">Languages</a>
+        <a href="#cooking" data-i18n="nav.cooking">Cooking</a>
+        <a href="#hairstyling" data-i18n="nav.hair">Hair Styling</a>
+        <a href="#certs" data-i18n="nav.certs">Certificates</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="nav__search">
+        <label class="sr-only" for="search" data-i18n="nav.searchLabel">Search</label>
+        <input id="search" type="text" placeholder="Search courses, skills, or topics" data-i18n-attr="placeholder:nav.searchPlaceholder" />
+      </div>
+
+      <div class="nav__actions">
+        <div class="langswitch" role="group" aria-label="Language switcher">
+          <button class="btn btn--ghost" data-lang="en">EN</button>
+          <button class="btn btn--ghost" data-lang="fr">FR</button>
+          <button class="btn btn--ghost" data-lang="ar">العربية</button>
+        </div>
+        <button class="btn btn--ghost" data-i18n="nav.login">Log in</button>
+        <button class="btn btn--primary" data-i18n="nav.join">Join for free</button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div class="nav__mobile" id="mobilePanel" hidden>
+      <div class="nav__mobile-inner container">
+        <a href="#languages" onclick="closeMobile()" data-i18n="nav.languages">Languages</a>
+        <a href="#cooking" onclick="closeMobile()" data-i18n="nav.cooking">Cooking</a>
+        <a href="#hairstyling" onclick="closeMobile()" data-i18n="nav.hair">Hair Styling</a>
+        <a href="#certs" onclick="closeMobile()" data-i18n="nav.certs">Certificates</a>
+        <a href="#about" onclick="closeMobile()" data-i18n="nav.about">About</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 data-i18n="hero.title">Learn languages & hands‑on skills with Arrachida</h1>
+        <p data-i18n="hero.subtitle">Study French, English, Spanish, German, Chinese, Italian — plus Cooking and Hair Styling. Choose online or attend in person. Flexible schedules, small groups, practical outcomes.</p>
+        <div class="hero__cta">
+          <a href="#languages" class="btn btn--primary" data-i18n="hero.cta1">Browse languages</a>
+          <a href="#cooking" class="btn btn--outline" data-i18n="hero.cta2">See career skills</a>
+        </div>
+        <ul class="hero__trust">
+          <li data-i18n="hero.trust1">5,000+ learners</li>
+          <li data-i18n="hero.trust2">Online & offline cohorts</li>
+          <li data-i18n="hero.trust3">Certificates on completion</li>
+        </ul>
+      </div>
+      <div class="hero__placeholder" aria-hidden="true">
+        <div class="grid">
+          <div></div><div></div><div></div>
+          <div></div><div></div><div></div>
+          <div></div><div></div><div></div>
+        </div>
+        <p data-i18n="hero.placeholder">No photos — add graphics later if desired</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <section class="trust">
+    <div class="container trust__grid">
+      <div class="trust__label" data-i18n="trust.label">Trusted by:</div>
+      <div>Local Schools</div>
+      <div>Language Clubs</div>
+      <div>Hospitality Partners</div>
+      <div>Tech & Tourism Orgs</div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section id="languages" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 data-i18n="langs.title">Explore languages</h2>
+        <p data-i18n="langs.subtitle">Structured pathways from absolute beginner to advanced conversation. Placement test available.</p>
+      </header>
+
+      <div class="pills">
+        <span class="pill" data-i18n="pills.french">French</span>
+        <span class="pill" data-i18n="pills.english">English</span>
+        <span class="pill" data-i18n="pills.spanish">Spanish</span>
+        <span class="pill" data-i18n="pills.german">German</span>
+        <span class="pill" data-i18n="pills.chinese">Chinese</span>
+        <span class="pill" data-i18n="pills.italian">Italian</span>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="badge" data-i18n="badge.language">Language</span>
+          <h3 data-i18n="courses.lang1.title">French A1 Fast‑Track</h3>
+          <p data-i18n="courses.lang1.desc">Speak confidently at beginner level with survival phrases and pronunciation.</p>
+          <div class="meta" data-i18n="courses.lang1.meta">Beginner • Online/Offline • 6 weeks</div>
+          <div class="actions">
+            <button class="btn btn--primary" data-i18n="actions.details">View details</button>
+            <button class="btn btn--outline" data-i18n="actions.enroll">Enroll</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge" data-i18n="badge.language">Language</span>
+          <h3 data-i18n="courses.lang2.title">English Conversation Basics</h3>
+          <p data-i18n="courses.lang2.desc">Master essential grammar and everyday conversation through role‑plays.</p>
+          <div class="meta" data-i18n="courses.lang2.meta">Beginner • Hybrid • 4 weeks</div>
+          <div class="actions">
+            <button class="btn btn--primary" data-i18n="actions.details">View details</button>
+            <button class="btn btn--outline" data-i18n="actions.enroll">Enroll</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge" data-i18n="badge.examprep">Exam Prep</span>
+          <h3 data-i18n="courses.lang3.title">IELTS/DELF/DELE Prep</h3>
+          <p data-i18n="courses.lang3.desc">Targeted drills and mock tests for higher bands and faster progress.</p>
+          <div class="meta" data-i18n="courses.lang3.meta">Intermediate • Online • 8 weeks</div>
+          <div class="actions">
+            <button class="btn btn--primary" data-i18n="actions.details">View details</button>
+            <button class="btn btn--outline" data-i18n="actions.enroll">Enroll</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cooking (separate) -->
+  <section id="cooking" class="section section--alt">
+    <div class="container">
+      <header class="section__head">
+        <h2 data-i18n="cook.title">Cooking</h2>
+        <p data-i18n="cook.subtitle">Hands‑on kitchen labs. Food safety, knife skills, and regional specialties.</p>
+      </header>
+      <div class="cards">
+        <article class="card">
+          <span class="badge" data-i18n="badge.cooking">Cooking</span>
+          <h3 data-i18n="cook.c1.title">Essential Kitchen Skills</h3>
+          <p data-i18n="cook.c1.desc">Knife skills, food hygiene, and classic dishes.</p>
+          <div class="meta" data-i18n="cook.c1.meta">All levels • In‑person • 2 days</div>
+          <div class="actions">
+            <button class="btn btn--primary" data-i18n="actions.details">View details</button>
+            <button class="btn btn--outline" data-i18n="actions.enroll">Enroll</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge" data-i18n="badge.cooking">Cooking</span>
+          <h3 data-i18n="cook.c2.title">Dessert Making — Flagship</h3>
+          <p data-i18n="cook.c2.desc">Pâtisserie & modern desserts: syrups, creams, tempering, decoration.</p>
+          <div class="meta" data-i18n="cook.c2.meta">All levels • In‑person • 3 days</div>
+          <div class="actions">
+            <button class="btn btn--primary" data-i18n="actions.details">View details</button>
+            <button class="btn btn--outline" data-i18n="actions.enroll">Enroll</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hair Styling (separate) -->
+  <section id="hairstyling" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 data-i18n="hair.title">Hair Styling</h2>
+        <p data-i18n="hair.subtitle">Salon fundamentals, coloring basics, hygiene, and client care.</p>
+      </header>
+      <div class="cards">
+        <article class="card">
+          <span class="badge" data-i18n="badge.hair">Hair Styling</span>
+          <h3 data-i18n="hair.c1.title">Salon Fundamentals</h3>
+          <p data-i18n="hair.c1.desc">Core techniques, tool handling, and safety.</p>
+          <div class="meta" data-i18n="hair.c1.meta">All levels • In‑person • 1 week</div>
+          <div class="actions">
+            <button class="btn btn--primary" data-i18n="actions.details">View details</button>
+            <button class="btn btn--outline" data-i18n="actions.enroll">Enroll</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certs" class="section">
+    <div class="container grid2">
+      <article class="panel">
+        <span class="badge" data-i18n="certs.lang.badge">Language Pathways</span>
+        <h3 data-i18n="certs.lang.title">Beginner → Advanced</h3>
+        <ul>
+          <li data-i18n="certs.lang.b1">A1 → A2 → B1 → B2 milestones</li>
+          <li data-i18n="certs.lang.b2">Conversation & culture modules</li>
+          <li data-i18n="certs.lang.b3">Assessment & certificate</li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn--primary" data-i18n="actions.start">Start pathway</button>
+          <button class="btn btn--outline" data-i18n="actions.syllabus">Download syllabus</button>
+        </div>
+      </article>
+      <article class="panel">
+        <span class="badge" data-i18n="certs.pro.badge">Professional Skills</span>
+        <h3 data-i18n="certs.pro.title">Culinary & Hair Certificates</h3>
+        <ul>
+          <li data-i18n="certs.pro.b1">Food safety & hygiene basics</li>
+          <li data-i18n="certs.pro.b2">Salon ethics & client care</li>
+          <li data-i18n="certs.pro.b3">Industry‑ready projects</li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn--primary" data-i18n="actions.tracks">See tracks</button>
+          <button class="btn btn--outline" data-i18n="actions.brochure">Request brochure</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Testimonials (no photos) -->
+  <section id="testimonials" class="section section--alt">
+    <div class="container cards--3">
+      <article class="quote">
+        <div class="stars" aria-label="5 star rating">★★★★★</div>
+        <blockquote data-i18n="testi.t1">“The English course boosted my confidence in job interviews.”</blockquote>
+        <div class="who" data-i18n="testi.w1">— Nour, Hired in hospitality</div>
+      </article>
+      <article class="quote">
+        <div class="stars" aria-label="5 star rating">★★★★★</div>
+        <blockquote data-i18n="testi.t2">“French A1 to A2 in 10 weeks — now I can handle daily conversations.”</blockquote>
+        <div class="who" data-i18n="testi.w2">— Sami, Exchange student</div>
+      </article>
+      <article class="quote">
+        <div class="stars" aria-label="5 star rating">★★★★★</div>
+        <blockquote data-i18n="testi.t3">“Loved the cooking workshop — practical and tasty!”</blockquote>
+        <div class="who" data-i18n="testi.w3">— Amina, Home chef</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container accordion">
+      <details>
+        <summary data-i18n="faq.q1">Do you offer online and offline courses?</summary>
+        <p data-i18n="faq.a1">Yes. Choose fully online, fully in‑person at our center, or hybrid schedules.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Do you provide certificates?</summary>
+        <p data-i18n="faq.a2">Yes, upon successful completion. We also prepare learners for international exams.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">How do I pick my level?</summary>
+        <p data-i18n="faq.a3">We run a quick placement test and a short interview to guide you.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">What payment options are available?</summary>
+        <p data-i18n="faq.a4">We accept cash, bank transfer, and common e‑wallets. Installments available for bootcamps.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="section">
+    <div class="container cta">
+      <div>
+        <h3 data-i18n="cta.title">Start learning with Arrachida today</h3>
+        <p data-i18n="cta.subtitle">Pick your language or skill, learn your way, and earn a certificate.</p>
+      </div>
+      <div class="cta__actions">
+        <a href="#languages" class="btn btn--primary" data-i18n="cta.cta1">Browse courses</a>
+        <a href="#contact" class="btn btn--outline" data-i18n="cta.cta2">Talk to an advisor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="about" class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2l9 5v4c0 5.5-3.8 10.5-9 11-5.2-.5-9-5.5-9-11V7l9-5zm0 3.1L6 8v3c0 4.1 2.8 8 6 8s6-3.9 6-8V8l-6-2.9z"/>
+          </svg>
+          <span>Arrachida Academy</span>
+        </div>
+        <p class="muted" data-i18n="footer.mission">
+          We help learners gain practical language skills and real‑world craft, with flexible study modes and friendly mentors.
+        </p>
+        <p class="muted">
+          <strong data-i18n="footer.addressLabel">Address:</strong>
+          <span data-i18n="footer.address">Avenue Farhat Hached, 5070 Ksar Hellal, Monastir, Tunisia</span>
+        </p>
+        <p class="muted">
+          <strong data-i18n="footer.phoneLabel">Phone:</strong> <a href="tel:+21625766554">+216 25 766 554</a> •
+          <strong data-i18n="footer.emailLabel">Email:</strong> <a href="mailto:hello@arrachida.academy">hello@arrachida.academy</a>
+        </p>
+        <p class="muted">
+          <strong>Facebook:</strong> <a href="https://www.facebook.com/formation.ksarhelel/" target="_blank" rel="noopener">/formation.ksarhelel</a>
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.links.langs">Languages</h4>
+        <ul>
+          <li><a href="#languages" data-i18n="pills.french">French</a></li>
+          <li><a href="#languages" data-i18n="pills.english">English</a></li>
+          <li><a href="#languages" data-i18n="pills.spanish">Spanish</a></li>
+          <li><a href="#languages" data-i18n="pills.german">German</a></li>
+          <li><a href="#languages" data-i18n="pills.chinese">Chinese</a></li>
+          <li><a href="#languages" data-i18n="pills.italian">Italian</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.links.skills">Skills</h4>
+        <ul>
+          <li><a href="#cooking" data-i18n="nav.cooking">Cooking</a></li>
+          <li><a href="#hairstyling" data-i18n="nav.hair">Hair Styling</a></li>
+          <li><a href="#languages" data-i18n="langs.conversation">Conversation Club</a></li>
+          <li><a href="#certs" data-i18n="nav.certs">Exam Prep</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.links.company">Company</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#cta" data-i18n="footer.links.admissions">Admissions</a></li>
+          <li><a href="#cta" data-i18n="footer.links.pricing">Pricing</a></li>
+          <li><a href="#cta" data-i18n="footer.links.contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>© <span id="year"></span> Arrachida Academy. <span data-i18n="footer.rights">All rights reserved.</span></div>
+      <div class="links">
+        <a href="#" data-i18n="footer.terms">Terms</a>
+        <a href="#" data-i18n="footer.privacy">Privacy</a>
+        <a href="#" data-i18n="footer.help">Help Center</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
